@@ -1,5 +1,5 @@
 {
   "routes": [
-    { "src": "/dropin_googlepay-TEST.html", "dest": "/dropin_googlepay-TEST.html" }
+    { "src": "/dropin_card-demo-TEST.html", "dest": "/dropin_card-demo-TEST.html" }
   ]
 }
