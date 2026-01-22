@@ -132,8 +132,19 @@
 		
 	  //组件加载完成时机
 	  card.on('ready', () => {
-		alert('组件初始化成功！环境: ' + (isSandbox ? '测试环境' : '生产环境'));	  
+		console.log('组件初始化完成');
 		});
+		
+	  card.on('load', (res = {}) => {
+        const { code, msg } = res || {};
+        if (code === "SUCCESS") {
+          console.log('[merchant][load]success:', res);
+		  alert('组件加载成功！环境: ' + (isSandbox ? '测试环境' : '生产环境'));
+        } else {
+          console.log('[merchant][load]fail:', res);
+		  alert('组件加载失败！环境: ' + (isSandbox ? '测试环境' : '生产环境'));
+        }
+      });
     }
 
     // 页面加载时自动初始化
@@ -158,7 +169,7 @@
           console.log("resp:" + response)
           // 成功获取到 response
           if (response.code === 'APPLY_SUCCESS') {
-			onsole.log(response);//此时可以返回用户输入的卡信息
+			console.log(response);//此时可以返回用户输入的卡信息
 			
             // 获取卡标识 paymentToken 
             var paymentToken = response.data.paymentToken;
@@ -168,7 +179,8 @@
             document.getElementById('tokenValue').textContent = paymentToken;
             document.getElementById('tokenDisplay').style.display = 'block';
             
-            // 进行后续支付操作
+           // 调用PayerMax orderAndPay接口发起支付
+           // orderAndPay()
             /**
              * 这里需要自行请求服务端，实现服务端下单的操作
              * 下单成功后，自行回调到前端，实现APPLY_SUCCESS后面的代码
